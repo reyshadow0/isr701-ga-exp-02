@@ -1,5 +1,5 @@
 % Informe de coevaluación de exposiciones (GA-EXP-02 - FORM)
-% Estructura según Plantilla_Coevaluacion_EXP del docente. Una sección por equipo observado.
+% Estructura según Plantilla_Coevaluacion_EXP del docente. Una sección por equipo y, en ella, un bloque por estudiante.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
@@ -25,16 +25,23 @@
 
 \hypersetup{pdftitle={GA-EXP-02: Informe de coevaluación de exposiciones}}
 
-% Encabezado de la tabla de niveles y evidencias
-\newcommand{\encabezadoniveles}{%
+% Bloque de un estudiante: {nombre}{horas}. No se parte entre páginas.
+\newenvironment{estudiante}[2]{%
+  \subsection{#1}
+  \textbf{Expuso:} #2\par\nopagebreak\vspace{2pt}
+  \small
+  \tabularx{\textwidth}{|C{0.6cm}|L{4.6cm}|C{1.0cm}|X|}
+  \hline
   \rowcolor{azulutq}
   \textcolor{white}{\textbf{D}} & \textcolor{white}{\textbf{Dimensión (peso)}} &
-  \textcolor{white}{\textbf{Nivel}} & \textcolor{white}{\textbf{Evidencia concreta observada}} \\}
+  \textcolor{white}{\textbf{Nivel}} & \textcolor{white}{\textbf{Evidencia concreta observada}} \\
+  \hline}{\endtabularx\par}
 
-% Fórmula de la nota sugerida (sección 8 de la guía)
-\newcommand{\formulanota}{%
-  \frac{10\cdot n_1 + 20\cdot n_2 + 15\cdot n_3 + 20\cdot n_4 + 25\cdot n_5 + 10\cdot n_6}{4}
-  \times \frac{10}{100}}
+% {cuenta de la nota}{fortaleza}{mejora}
+\newcommand{\cierre}[3]{%
+  \nopagebreak\textbf{Nota sugerida:} \(\displaystyle #1\)\par
+  \nopagebreak\textbf{Fortaleza:} #2\par
+  \nopagebreak\textbf{Mejora:} #3\par}
 
 \begin{document}
 
@@ -49,181 +56,190 @@
 \end{center}
 
 El código del tema es el orden de exposición en clase (T1 a T5). El docente no fijó un tiempo, así que uso el de la guía:
-\(T = 15\) min más 5 de preguntas. Tomé las notas por integrante y en las hojas marqué (b) según el tiempo de cada uno;
-los niveles y la nota sugerida son del equipo.
+\(T = 15\) min más 5 de preguntas.
+
+La evaluación es por estudiante: cada uno tiene sus niveles y su nota según la parte que expuso. La tabla 2 de la guía está
+hecha para equipos, así que en D1 cuento cuántos de los cuatro elementos (conceptos, demostración, comparación y
+recomendación) tuvo la parte de cada estudiante: 4 elementos son nivel 4, 3 son nivel 3 y 2 son nivel 2. Nadie pasa de 3 en D2 ni en D6, porque
+no anoté cinco conceptos por estudiante ni si las fuentes eran primarias y estaban en IEEE. Las hojas de campo escritas a mano
+traen los niveles y la nota del equipo.
+
+La nota sugerida de cada estudiante sale de la fórmula de la guía:
+\[
+  \frac{10\cdot D1 + 20\cdot D2 + 15\cdot D3 + 20\cdot D4 + 25\cdot D5 + 10\cdot D6}{4} \times \frac{10}{100}
+\]
+En D5 los cinco indicadores son: (a) sin leer, (b) dentro del tiempo, (c) respuesta precisa, (d) diapositivas legibles y (e) todos exponen.
 
 % ======================================================================
 \section{Equipo BMR --- [T1] Servicios web: SOAP y REST}
 
-\textbf{Fecha:} 26/11/2026 \quad
-\textbf{Hora de inicio:} 12:30 \quad \textbf{Hora de fin:} 13:20 \quad
-\textbf{Duración:} 50 min \quad \textbf{Tiempo asignado \(T\):} 20 min
-
-{\small
-\begin{xltabular}{\textwidth}{|L{4.0cm}|L{2.4cm}|X|}
-  \hline
-  \rowcolor{azulutq}
-  \textcolor{white}{\textbf{Integrante}} & \textcolor{white}{\textbf{Horas}} & \textcolor{white}{\textbf{Lo que observé}} \\
-  \hline
-  Benites Perez Dariem Alberto & 12:30--12:50 & Diferencia entre SOAP y REST. Práctica en vivo con código y respuesta del servidor. Respondió apoyándose en su práctica. \\ \hline
-  Mendoza Bermello Angello Agustin & 12:50--13:05 & Parte teórica, sin práctica. Mencionó las diferencias entre SOAP y REST. Respuesta correcta. \\ \hline
-  Rivas Piloso Dayver Yahir & 13:10--13:20 & Explicó con las diapositivas, sin práctica. Recomendó dónde aplicar cada uno. Respondió con seguridad. \\ \hline
-\end{xltabular}
-\vspace{-10pt}
-\begin{xltabular}{\textwidth}{|C{0.6cm}|L{3.2cm}|C{1.1cm}|X|}
-  \hline
-  \encabezadoniveles
-  \hline
-  D1 & Cumplimiento de la guía (10) & 3 & Cubrieron conceptos, demostración en vivo, comparación y recomendación. Faltó un caso de fallo en la demostración. \\ \hline
-  D2 & Fundamentación conceptual (20) & 3 & Explicaron qué es un servicio web, XML y WSDL en SOAP, y HTTP y JSON en REST, sin errores de la lista. En mis notas no hay un quinto concepto de la ficha, como la idempotencia o los códigos de estado. \\ \hline
-  D3 & Desarrollo técnico y demostración (15) & 2 & Benites consumió los servicios en vivo y se vieron el código y la respuesta del servidor. Mendoza y Rivas no hicieron práctica. No anoté un caso de fallo, y la comparación se quedó en formato y contrato, sin mediciones. \\ \hline
-  D4 & Análisis crítico y recomendación (20) & 3 & Benites dijo cuál conviene según el caso de sus proyectos y Rivas recomendó dónde aplicar cada uno. No anoté ninguna limitación con evidencia. \\ \hline
-  D5 & Comunicación oral y visual (25) & 3 & (a), (c), (d) y (e) cumplidos: no leyeron, las diapositivas eran legibles, expusieron los tres y respondieron bien las preguntas; Benites se apoyó en su práctica. (b) En parte: cada integrante se mantuvo dentro de \(T\), pero entre los tres sumaron 45 min. \\ \hline
-  D6 & Fuentes y créditos (10) & 3 & Los tres mostraron las fuentes en sus diapositivas. No anoté si eran primarias ni si hubo diapositiva de referencias en IEEE. \\ \hline
-\end{xltabular}}
-
-\textbf{Nota sugerida:}
-\begin{gather*}
-  \formulanota \\[4pt]
-  = \frac{30 + 60 + 30 + 60 + 75 + 30}{4} \times \frac{10}{100} = \frac{285}{4} \times \frac{10}{100} = 7{,}125 \approx \mathbf{7{,}1}
-\end{gather*}
-
-\textbf{Fortaleza:} la práctica de Benites: consumió los servicios en vivo y dejó ver el código junto con la respuesta del servidor.
-
-\textbf{Mejora:} añadir a esa práctica un caso de fallo, por ejemplo apagar el servicio y mostrar qué recibe el cliente, y repartirla para que Mendoza y Rivas también ejecuten una parte.
+\textbf{Fecha:} 26/11/2026 \quad \textbf{Inicio:} 12:30 \quad \textbf{Fin:} 13:20 \quad \textbf{Duración:} 50 min \quad \textbf{\(T\):} 20 min
 
 \textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-1.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-1-notas.pdf}. Notas escritas el 03/12/2026, de memoria; las horas son aproximadas.
+
+\begin{estudiante}{Benites Perez Dariem Alberto}{12:30--12:50 (20 min)}
+  D1 & Cumplimiento de la guía (10) & 4 & Tuvo los cuatro elementos: conceptos, práctica en vivo, comparación y recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó qué es un servicio web, XML y WSDL en SOAP, y HTTP y JSON en REST. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Consumió los servicios en vivo y se vieron el código y la respuesta del servidor. Faltó un caso de fallo. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Dijo cuál conviene, SOAP o REST, según el caso de sus proyectos. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió la pregunta apoyándose en lo que mostró en su práctica. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{40 + 60 + 45 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{335}{4} \times \frac{10}{100} = 8{,}375 \approx \mathbf{8{,}4}}{su práctica en vivo, con el código y la respuesta del servidor a la vista.}{apagar el servicio durante la práctica y mostrar qué recibe el cliente.}
+
+\begin{estudiante}{Mendoza Bermello Angello Agustin}{12:50--13:05 (15 min)}
+  D1 & Cumplimiento de la guía (10) & 2 & Tuvo conceptos y comparación. Faltaron la práctica y la recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó bien los conceptos de su parte, sin errores en las diapositivas. No anoté cuáles fueron. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 2 & No hizo práctica. Mencionó las diferencias entre SOAP y REST, sin criterios medibles. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 1 & No anoté una recomendación ni un caso concreto en su parte. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Su respuesta fue correcta y bien explicada. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{20 + 60 + 30 + 20 + 100 + 30}{4} \times \frac{10}{100} = \frac{260}{4} \times \frac{10}{100} = \mathbf{6{,}5}}{explicó las diferencias entre SOAP y REST sin leer las diapositivas.}{cerrar su parte diciendo en qué caso usaría SOAP y en cuál REST, con un ejemplo de su proyecto.}
+
+\begin{estudiante}{Rivas Piloso Dayver Yahir}{13:10--13:20 (10 min)}
+  D1 & Cumplimiento de la guía (10) & 2 & Tuvo conceptos y recomendación. Faltaron la práctica y la comparación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó bien su parte, sin errores. No anoté qué conceptos fueron. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 1 & No hizo práctica ni anoté una comparación; explicó con las diapositivas. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Recomendó dónde aplicar SOAP y dónde REST en sus proyectos. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió bien la pregunta y con seguridad. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{20 + 60 + 15 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{285}{4} \times \frac{10}{100} = 7{,}125 \approx \mathbf{7{,}1}}{llevó la recomendación a sus propios proyectos.}{ejecutar una parte de la práctica, por ejemplo una petición REST, para respaldar lo que recomienda.}
 
 \newpage
 % ======================================================================
 \section{Equipo LPQZ --- [T2] RPC, gRPC y RMI (caso Netflix)}
 
-\textbf{Fecha:} 26/11/2026 \quad
-\textbf{Hora de inicio:} 13:25 \quad \textbf{Hora de fin:} 13:58 \quad
-\textbf{Duración:} 33 min \quad \textbf{Tiempo asignado \(T\):} 20 min
-
-{\small
-\begin{xltabular}{\textwidth}{|L{4.0cm}|L{2.4cm}|X|}
-  \hline
-  \rowcolor{azulutq}
-  \textcolor{white}{\textbf{Integrante}} & \textcolor{white}{\textbf{Horas}} & \textcolor{white}{\textbf{Lo que observé}} \\
-  \hline
-  Loor Suarez Jordan Josue & 13:25--13:35 & RPC y su aplicación en Netflix. Práctica ejecutada con el código visible. Respuesta clara. \\ \hline
-  Pozo Castillo Steven Fernando & 13:35--13:45 & gRPC, Protocol Buffers y HTTP/2. Práctica ejecutada. Comparó gRPC con REST. Respuesta precisa. \\ \hline
-  Quintero Rico Luis David & 13:45--13:53 & RMI en Java. Práctica ejecutada con el código visible. Comparó RMI con gRPC. \\ \hline
-  Zambrano Triviño Leonel Leonidas & 13:53--13:58 & Parte teórica, sin práctica. Recomendaciones para Netflix. Respuesta correcta. \\ \hline
-\end{xltabular}
-\vspace{-10pt}
-\begin{xltabular}{\textwidth}{|C{0.6cm}|L{3.2cm}|C{1.1cm}|X|}
-  \hline
-  \encabezadoniveles
-  \hline
-  D1 & Cumplimiento de la guía (10) & 3 & Cubrieron los tres temas con conceptos, prácticas, comparación y recomendación. Faltó un caso de fallo en las demostraciones. \\ \hline
-  D2 & Fundamentación conceptual (20) & 3 & Explicaron qué es RPC, Protocol Buffers y HTTP/2 en gRPC, y RMI con su uso en Java, sin errores de la lista. No anoté un quinto concepto, como los plazos (\emph{deadlines}) o las semánticas ante fallos. \\ \hline
-  D3 & Desarrollo técnico y demostración (15) & 2 & Loor, Pozo y Quintero ejecutaron cada uno su práctica; en las de Loor y Quintero se vio el código. No anoté un caso de fallo ni criterios medibles en la comparación. \\ \hline
-  D4 & Análisis crítico y recomendación (20) & 3 & Compararon gRPC con REST y RMI con gRPC, y recomendaron para un caso real, Netflix. No anoté ninguna limitación con evidencia. \\ \hline
-  D5 & Comunicación oral y visual (25) & 3 & (a), (c), (d) y (e) cumplidos: no leyeron, las diapositivas eran legibles, expusieron los cuatro y respondieron bien las preguntas; Quintero usó ejemplos de su práctica. (b) En parte: cada integrante se mantuvo dentro de \(T\), pero entre los cuatro sumaron 33 min. \\ \hline
-  D6 & Fuentes y créditos (10) & 3 & Los cuatro mostraron las fuentes en sus diapositivas. No anoté si eran primarias ni si hubo diapositiva de referencias en IEEE. \\ \hline
-\end{xltabular}}
-
-\textbf{Nota sugerida:}
-\begin{gather*}
-  \formulanota \\[4pt]
-  = \frac{30 + 60 + 30 + 60 + 75 + 30}{4} \times \frac{10}{100} = \frac{285}{4} \times \frac{10}{100} = 7{,}125 \approx \mathbf{7{,}1}
-\end{gather*}
-
-\textbf{Fortaleza:} hicieron una práctica por cada tecnología (RPC, gRPC y RMI) y las relacionaron con el mismo caso, Netflix.
-
-\textbf{Mejora:} comparar las tres en una sola tabla con datos medidos, como la latencia y el tamaño del mensaje, y mostrar qué recibe el cliente cuando el servidor se cae.
+\textbf{Fecha:} 26/11/2026 \quad \textbf{Inicio:} 13:25 \quad \textbf{Fin:} 13:58 \quad \textbf{Duración:} 33 min \quad \textbf{\(T\):} 20 min
 
 \textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-2.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-2-notas.pdf}. Notas escritas el 03/12/2026, de memoria; las horas son aproximadas.
+
+\begin{estudiante}{Loor Suarez Jordan Josue}{13:25--13:35 (10 min)}
+  D1 & Cumplimiento de la guía (10) & 3 & Tuvo conceptos, práctica y comparación. No anoté una recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó qué es RPC y cómo se aplica en Netflix. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Ejecutó su práctica con el código visible y comparó RPC con las otras alternativas. Faltó un caso de fallo. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 2 & Ligó RPC al caso de Netflix, pero no anoté que recomendara cuándo usarlo. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió correctamente y con claridad. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{30 + 60 + 45 + 40 + 100 + 30}{4} \times \frac{10}{100} = \frac{305}{4} \times \frac{10}{100} = 7{,}625 \approx \mathbf{7{,}6}}{ejecutó la práctica de RPC con el código visible.}{decir cuándo conviene RPC en Netflix y cuándo no.}
+
+\begin{estudiante}{Pozo Castillo Steven Fernando}{13:35--13:45 (10 min)}
+  D1 & Cumplimiento de la guía (10) & 3 & Tuvo conceptos, práctica y comparación. No anoté una recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó gRPC, Protocol Buffers y HTTP/2. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Ejecutó su práctica y comparó gRPC con REST. Faltó un caso de fallo. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 2 & Comparó gRPC y REST para el caso de Netflix, pero no anoté cuál recomendó. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Su respuesta fue precisa y con dominio del tema. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{30 + 60 + 45 + 40 + 100 + 30}{4} \times \frac{10}{100} = \frac{305}{4} \times \frac{10}{100} = 7{,}625 \approx \mathbf{7{,}6}}{comparó gRPC con REST dentro del mismo caso, Netflix.}{medir la latencia y el tamaño del mensaje en gRPC y en REST, y recomendar uno con esos datos.}
+
+\begin{estudiante}{Quintero Rico Luis David}{13:45--13:53 (8 min)}
+  D1 & Cumplimiento de la guía (10) & 4 & Tuvo los cuatro elementos: conceptos, práctica, comparación y recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó RMI y su uso en Java. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Ejecutó su práctica con el código visible y comparó RMI con gRPC. Faltó un caso de fallo. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Comparó RMI con gRPC y dio una recomendación para el caso. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió con ejemplos de su práctica. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{40 + 60 + 45 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{335}{4} \times \frac{10}{100} = 8{,}375 \approx \mathbf{8{,}4}}{usó su práctica de RMI para responder la pregunta.}{detener el servidor RMI durante la práctica y mostrar la excepción que recibe el cliente.}
+
+\begin{estudiante}{Zambrano Triviño Leonel Leonidas}{13:53--13:58 (5 min)}
+  D1 & Cumplimiento de la guía (10) & 2 & Tuvo conceptos y recomendación. Faltaron la práctica y la comparación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó bien su parte, sin errores en las diapositivas. No anoté qué conceptos fueron. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 1 & No hizo práctica ni anoté una comparación; su parte fue teórica. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Dio recomendaciones para el caso de Netflix. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Su respuesta fue correcta y relacionada con Netflix. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{20 + 60 + 15 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{285}{4} \times \frac{10}{100} = 7{,}125 \approx \mathbf{7{,}1}}{sus recomendaciones y su respuesta se mantuvieron en el caso de Netflix.}{resumir en una tabla lo que mostraron sus compañeros de RPC, gRPC y RMI, y recomendar a partir de ella.}
 
 \newpage
 % ======================================================================
 \section{Equipo ACMM --- [T4] Computación en la nube (caso Spotify)}
 
-\textbf{Fecha:} 03/12/2026 \quad
-\textbf{Hora de inicio:} 12:36 \quad \textbf{Hora de fin:} 13:10 \quad
-\textbf{Duración:} 34 min \quad \textbf{Tiempo asignado \(T\):} 20 min
-
-{\small
-\begin{xltabular}{\textwidth}{|L{4.0cm}|L{2.4cm}|X|}
-  \hline
-  \rowcolor{azulutq}
-  \textcolor{white}{\textbf{Integrante}} & \textcolor{white}{\textbf{Horas}} & \textcolor{white}{\textbf{Lo que observé}} \\
-  \hline
-  Apunte Pazmiño Washington German & 12:36--12:58 & Introducción: IaaS, PaaS y SaaS. Demostración en tiempo real. Respondió con seguridad. \\ \hline
-  Cedeño Intriago Jilmar Jesus & 12:58--13:01 y 13:04--13:06 & Diagrama del flujo de comunicación. Recomendaciones para Spotify. Expuso muy rápido. \\ \hline
-  Mendoza Villarroel Elian Jossue & 13:01--13:04 y 13:08--13:10 & Teorema CAP, PACELC, comparación y postura crítica. Sin demostración. Respondió con dominio. \\ \hline
-  Muñoz Vera Melanie Michelle & 13:06--13:08 & Causas y recuperación de la caída del 16 de abril. La diapositiva no concordaba con lo que decía. \\ \hline
-\end{xltabular}
-\vspace{-10pt}
-\begin{xltabular}{\textwidth}{|C{0.6cm}|L{3.2cm}|C{1.1cm}|X|}
-  \hline
-  \encabezadoniveles
-  \hline
-  D1 & Cumplimiento de la guía (10) & 4 & Cubrieron los cuatro elementos: conceptos, demostración en tiempo real, comparación y recomendación para Spotify. También presentaron un caso de fallo, la caída del 16 de abril. La guía no trae una ficha para este tema. \\ \hline
-  D2 & Fundamentación conceptual (20) & 3 & Explicaron IaaS, PaaS y SaaS, el teorema CAP y PACELC. Una imprecisión: en la parte de Muñoz (13:06) la diapositiva no concordaba con lo que decía. \\ \hline
-  D3 & Desarrollo técnico y demostración (15) & 3 & Apunte hizo una demostración en tiempo real y Cedeño explicó un diagrama del flujo de comunicación. Muñoz mostró las causas de la caída y la recuperación. Compararon con criterios medibles, pero no anoté que fueran tres o más con datos. \\ \hline
-  D4 & Análisis crítico y recomendación (20) & 3 & Dieron recomendaciones para un caso real, Spotify, y Mendoza presentó una postura crítica. No anoté dos razones separadas ni cuándo no conviene usar la nube. \\ \hline
-  D5 & Comunicación oral y visual (25) & 2 & (c), (d) y (e) cumplidos: respondieron bien las preguntas, las diapositivas eran legibles y expusieron los cuatro. (a) En parte: no leyeron, pero Cedeño expuso muy rápido. (b) En parte: cada integrante se mantuvo dentro de \(T\), pero entre los cuatro sumaron 34 min. \\ \hline
-  D6 & Fuentes y créditos (10) & 3 & Los cuatro mostraron las fuentes en sus diapositivas. No anoté si eran primarias ni si hubo diapositiva de referencias en IEEE. \\ \hline
-\end{xltabular}}
-
-\textbf{Nota sugerida:}
-\begin{gather*}
-  \formulanota \\[4pt]
-  = \frac{40 + 60 + 45 + 60 + 50 + 30}{4} \times \frac{10}{100} = \frac{285}{4} \times \frac{10}{100} = 7{,}125 \approx \mathbf{7{,}1}
-\end{gather*}
-
-\textbf{Fortaleza:} usaron un fallo real, la caída de Spotify del 16 de abril, y explicaron sus causas y cómo se recuperó el servicio.
-
-\textbf{Mejora:} corregir la diapositiva de las causas de la caída para que coincida con lo que se explica, y darle más tiempo a Cedeño, que tuvo 5 min y expuso muy rápido, quitándoselo a la introducción de 22 min.
+\textbf{Fecha:} 03/12/2026 \quad \textbf{Inicio:} 12:36 \quad \textbf{Fin:} 13:10 \quad \textbf{Duración:} 34 min \quad \textbf{\(T\):} 20 min
 
 \textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-4.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-4-notas.pdf}. Notas escritas en la computadora mientras el grupo exponía, y completadas esa misma tarde.
+
+\begin{estudiante}{Apunte Pazmiño Washington German}{12:36--12:58 (22 min)}
+  D1 & Cumplimiento de la guía (10) & 3 & Tuvo conceptos, demostración y comparación. No anoté una recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó la computación en la nube con IaaS, PaaS y SaaS. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Hizo una demostración en tiempo real y mostró el caso de fallo de Spotify. Usó criterios medibles, pero no anoté cuántos. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 2 & Trabajó con un caso real, Spotify, pero no anoté una recomendación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió correctamente y con seguridad. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{30 + 60 + 45 + 40 + 100 + 30}{4} \times \frac{10}{100} = \frac{305}{4} \times \frac{10}{100} = 7{,}625 \approx \mathbf{7{,}6}}{hizo la demostración en tiempo real y mostró el caso de fallo de Spotify.}{cerrar su parte diciendo cuál de los tres modelos (IaaS, PaaS o SaaS) conviene a Spotify y por qué.}
+
+\begin{estudiante}{Cedeño Intriago Jilmar Jesus}{12:58--13:01 y 13:04--13:06 (5 min)}
+  D1 & Cumplimiento de la guía (10) & 2 & Tuvo conceptos y recomendación. Mostró un diagrama en lugar de una demostración en vivo, y no anoté una comparación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó bien los conceptos de su parte, aunque muy rápido. No anoté cuáles fueron. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 2 & Explicó un diagrama correcto del flujo de comunicación, sin ejecutar nada. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Dio recomendaciones para el caso de Spotify. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 3 & Cumplió (b), (c), (d) y (e), y su respuesta fue clara. (a) En parte: no leyó, pero expuso muy rápido. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{20 + 60 + 30 + 60 + 75 + 30}{4} \times \frac{10}{100} = \frac{275}{4} \times \frac{10}{100} = 6{,}875 \approx \mathbf{6{,}9}}{el diagrama del flujo de comunicación era correcto.}{explicar el diagrama más despacio, paso por paso; tuvo solo 5 min.}
+
+\begin{estudiante}{Mendoza Villarroel Elian Jossue}{13:01--13:04 y 13:08--13:10 (5 min)}
+  D1 & Cumplimiento de la guía (10) & 2 & Tuvo conceptos y comparación. Faltó la demostración y no anoté una recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó el teorema CAP y PACELC. Sin errores en las diapositivas. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 2 & No hizo demostración; su parte fue teórica. Comparó con criterios medibles. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 2 & Presentó una postura crítica, pero no anoté una recomendación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió bien la pregunta, con dominio del tema. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{20 + 60 + 30 + 40 + 100 + 30}{4} \times \frac{10}{100} = \frac{280}{4} \times \frac{10}{100} = \mathbf{7{,}0}}{comparó con criterios medibles y presentó una postura crítica.}{aplicar el teorema CAP a Spotify: decir qué prioriza cuando hay un fallo de red.}
+
+\begin{estudiante}{Muñoz Vera Melanie Michelle}{13:06--13:08 (2 min)}
+  D1 & Cumplimiento de la guía (10) & 2 & Explicó el tema de su parte y el caso de fallo. No presentó comparación ni anoté una recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 2 & Explicó las causas de la caída del 16 de abril y la recuperación, pero la diapositiva no concordaba con lo que decía (13:06). \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 2 & Mostró correctamente el caso de fallo, sin comparación. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 2 & Analizó un fallo real de Spotify, pero no anoté una recomendación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Su respuesta fue correcta y relacionada con Spotify. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{20 + 40 + 30 + 40 + 100 + 30}{4} \times \frac{10}{100} = \frac{260}{4} \times \frac{10}{100} = \mathbf{6{,}5}}{explicó las causas de un fallo real y cómo se recuperó el servicio.}{corregir la diapositiva para que coincida con lo que explica y añadir qué haría para evitar otra caída.}
 
 \newpage
 % ======================================================================
 \section{Equipo SLZ --- [T5] Computación paralela}
 
-\textbf{Fecha:} 03/12/2026 \quad
-\textbf{Hora de inicio:} 13:12 \quad \textbf{Hora de fin:} 14:25 \quad
-\textbf{Duración:} 73 min \quad \textbf{Tiempo asignado \(T\):} 20 min
-
-{\small
-\begin{xltabular}{\textwidth}{|L{4.0cm}|L{2.4cm}|X|}
-  \hline
-  \rowcolor{azulutq}
-  \textcolor{white}{\textbf{Integrante}} & \textcolor{white}{\textbf{Horas}} & \textcolor{white}{\textbf{Lo que observé}} \\
-  \hline
-  Sanchez Vera Darwin Joel & 13:12--13:26 y 14:21--14:25 & Introducción y FIFO. Diagramas, video hecho con IA y práctica con el código visible. Tabla comparativa. \\ \hline
-  Loor Suarez Steffanny Del Rocio & 13:29--13:35 y 13:39--13:54 & Comunicación síncrona y asíncrona. Práctica ejecutada. Respondió con ejemplos de su práctica. \\ \hline
-  Zambrano Yong Angel Daniel & 13:55--14:17 & Caso de Kodus y el SGIRI; RabbitMQ o Kafka. Tabla comparativa. Caso de fallo en video hecho con IA. \\ \hline
-\end{xltabular}
-\vspace{-10pt}
-\begin{xltabular}{\textwidth}{|C{0.6cm}|L{3.2cm}|C{1.1cm}|X|}
-  \hline
-  \encabezadoniveles
-  \hline
-  D1 & Cumplimiento de la guía (10) & 3 & Cubrieron conceptos, práctica, caso de fallo, comparación en tabla y recomendación. Faltó medir la aceleración entre la versión secuencial y la paralela, que pide la ficha; no la anoté. \\ \hline
-  D2 & Fundamentación conceptual (20) & 3 & Explicaron FIFO, comunicación síncrona y asíncrona, y RabbitMQ frente a Kafka, sin errores de la lista. No anoté aceleración, eficiencia ni ley de Amdahl, que son conceptos de la ficha. \\ \hline
-  D3 & Desarrollo técnico y demostración (15) & 3 & Sanchez y Loor ejecutaron su práctica; en la de Sanchez se vio el código. Compararon con una tabla. Sanchez y Zambrano explicaron el caso de fallo con un video hecho con IA; no anoté que se ejecutara en vivo. \\ \hline
-  D4 & Análisis crítico y recomendación (20) & 3 & Zambrano concluyó entre RabbitMQ y Kafka y ligó la recomendación al caso de Kodus y el SGIRI. No anoté ninguna limitación con evidencia. \\ \hline
-  D5 & Comunicación oral y visual (25) & 3 & (a), (c), (d) y (e) cumplidos: no leyeron, la tabla y las diapositivas se veían bien, expusieron los tres y respondieron bien las preguntas; Loor usó ejemplos de su práctica. (b) En parte: cada integrante se mantuvo dentro de \(T\), pero entre los tres sumaron 61 min. \\ \hline
-  D6 & Fuentes y créditos (10) & 3 & Los tres mostraron las fuentes en sus diapositivas. No anoté si eran primarias ni si hubo diapositiva de referencias en IEEE. \\ \hline
-\end{xltabular}}
-
-\textbf{Nota sugerida:}
-\begin{gather*}
-  \formulanota \\[4pt]
-  = \frac{30 + 60 + 45 + 60 + 75 + 30}{4} \times \frac{10}{100} = \frac{300}{4} \times \frac{10}{100} = \mathbf{7{,}5}
-\end{gather*}
-
-\textbf{Fortaleza:} la tabla comparativa que usó Zambrano era visible y le sirvió para justificar la elección entre RabbitMQ y Kafka en su caso.
-
-\textbf{Mejora:} ejecutar el caso de fallo en vivo, además del video, y ejecutar el mismo problema con 1, 2 y 4 hilos para presentar la aceleración medida.
+\textbf{Fecha:} 03/12/2026 \quad \textbf{Inicio:} 13:12 \quad \textbf{Fin:} 14:25 \quad \textbf{Duración:} 73 min \quad \textbf{\(T\):} 20 min
 
 \textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-5.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-5-notas.pdf}. Notas escritas en la computadora mientras el grupo exponía, y completadas esa misma tarde.
+
+\begin{estudiante}{Sanchez Vera Darwin Joel}{13:12--13:26 y 14:21--14:25 (18 min)}
+  D1 & Cumplimiento de la guía (10) & 4 & Tuvo los cuatro elementos: conceptos, práctica, comparación y recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó la introducción y FIFO. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Ejecutó su práctica con el código visible, explicó diagramas y mostró el caso de fallo con un video hecho con IA. Comparó con una tabla, pero no anoté los criterios. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Dio recomendaciones para el caso concreto. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió correctamente y supo explicar su respuesta. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{40 + 60 + 45 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{335}{4} \times \frac{10}{100} = 8{,}375 \approx \mathbf{8{,}4}}{juntó la práctica con el código visible, los diagramas y una tabla comparativa.}{ejecutar el caso de fallo en vivo, además del video.}
+
+\begin{estudiante}{Loor Suarez Steffanny Del Rocio}{13:29--13:35 y 13:39--13:54 (21 min)}
+  D1 & Cumplimiento de la guía (10) & 4 & Tuvo los cuatro elementos: conceptos, práctica, comparación y recomendación. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó la comunicación síncrona y asíncrona con evidencia. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 3 & Ejecutó correctamente su práctica y comparó. No anoté un caso de fallo. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Dio recomendaciones para el caso concreto. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Respondió con ejemplos de su práctica. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{40 + 60 + 45 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{335}{4} \times \frac{10}{100} = 8{,}375 \approx \mathbf{8{,}4}}{ejecutó su práctica y la usó para responder la pregunta.}{medir en la práctica el tiempo de la versión síncrona y el de la asíncrona, y mostrar los dos.}
+
+\begin{estudiante}{Zambrano Yong Angel Daniel}{13:55--14:17 (22 min)}
+  D1 & Cumplimiento de la guía (10) & 3 & Tuvo conceptos, comparación y recomendación. No anoté una práctica en vivo. \\ \hline
+  D2 & Fundamentación conceptual (20) & 3 & Explicó con dominio los conceptos de su parte, con RabbitMQ y Kafka. Sin errores. \\ \hline
+  D3 & Desarrollo técnico y demostración (15) & 2 & Mostró el caso de fallo con un video hecho con IA, no en vivo. Comparó con una tabla bien visible. \\ \hline
+  D4 & Análisis crítico y recomendación (20) & 3 & Concluyó entre RabbitMQ y Kafka y ligó la recomendación al caso de Kodus y el SGIRI. No anoté una limitación. \\ \hline
+  D5 & Comunicación oral y visual (25) & 4 & Cumplió los cinco indicadores. Su respuesta fue correcta y precisa. \\ \hline
+  D6 & Fuentes y créditos (10) & 3 & Las fuentes se veían en sus diapositivas. \\ \hline
+\end{estudiante}
+\cierre{\frac{30 + 60 + 30 + 60 + 100 + 30}{4} \times \frac{10}{100} = \frac{310}{4} \times \frac{10}{100} = 7{,}75 \approx \mathbf{7{,}8}}{la tabla comparativa le sirvió para justificar la elección entre RabbitMQ y Kafka.}{detener RabbitMQ o Kafka en vivo y mostrar qué pasa con los mensajes pendientes.}
 
 \newpage
 % ======================================================================

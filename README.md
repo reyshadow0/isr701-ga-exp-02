@@ -4,7 +4,7 @@ Aplicaciones Distribuidas (ISR-701) · Universidad Técnica Estatal de Quevedo �
 
 **Evaluador:** Castro Coello Mario Sebastián · paralelo B · equipo BCM
 
-Informe de coevaluación de las exposiciones de EXP-1, una sección por cada equipo observado (todos menos BCM),
+Informe de coevaluación de las exposiciones de EXP-1, con una evaluación por estudiante de cada equipo observado (todos menos BCM),
 según la guía-rúbrica GA-EXP-02 y la plantilla `Plantilla_Coevaluacion_EXP` del docente.
 
 ## Contenido del repositorio
