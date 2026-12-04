@@ -14,7 +14,7 @@ según la guía-rúbrica GA-EXP-02 y la plantilla `Plantilla_Coevaluacion_EXP` d
 | `main.tex` | Archivo principal del informe |
 | `main.pdf` | Informe compilado |
 | `referencias.bib` | Referencias (BibLaTeX, estilo IEEE) |
-| `hojas_campo/` | Notas de campo de cada equipo observado, tomadas en computadora (`grupo-N-notas.pdf`) |
+| `hojas_campo/` | Por equipo: hoja de campo copiada a mano (`grupo-N.jpg`) y las notas en computadora de las que sale (`grupo-N-notas.pdf`) |
 
 ## Compilación del informe
 

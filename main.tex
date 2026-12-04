@@ -7,7 +7,7 @@
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[a4paper,margin=2cm,top=1.6cm,bottom=1.8cm]{geometry}
 \usepackage{amsmath}
 \usepackage{array}
 \usepackage{xltabular}
@@ -36,11 +36,6 @@
   \frac{10\cdot n_1 + 20\cdot n_2 + 15\cdot n_3 + 20\cdot n_4 + 25\cdot n_5 + 10\cdot n_6}{4}
   \times \frac{10}{100}}
 
-% Muestra la hoja manuscrita del grupo solo si su foto está en hojas_campo/
-\newcommand{\hojamanuscrita}[1]{%
-  \IfFileExists{hojas_campo/grupo-#1.jpg}{ Copia a mano de estas notas:
-  \texttt{hojas\_campo/grupo-#1.jpg}.}{}}
-
 \begin{document}
 
 \begin{center}
@@ -49,15 +44,16 @@
   Aplicaciones Distribuidas (ISR-701) --- GA-EXP-02 - FORM\par
   \vspace{2pt}
   {\small Evaluador: Mario Sebastián Castro Coello \enspace·\enspace
-   Equipo: BCM (tema T4, sockets y WebSockets)\par
+   Equipo: BCM (tema T3, sockets y WebSockets)\par
    Fechas de las sesiones: 26/11/2026 y 03/12/2026\par}
 \end{center}
 
-El docente no fijó un tiempo en clase, así que uso el de la guía: \(T = 15\) min de exposición más 5 de preguntas.
-Las notas de campo se tomaron por integrante; los niveles y la nota sugerida son del equipo.
+El código del tema es el orden de exposición en clase (T1 a T5). El docente no fijó un tiempo, así que uso el de la guía:
+\(T = 15\) min más 5 de preguntas. Tomé las notas por integrante y en las hojas marqué (b) según el tiempo de cada uno;
+los niveles y la nota sugerida son del equipo.
 
 % ======================================================================
-\section{Equipo: Grupo 1 --- [T6] Servicios web: SOAP y REST}
+\section{Equipo BMR --- [T1] Servicios web: SOAP y REST}
 
 \textbf{Fecha:} 26/11/2026 \quad
 \textbf{Hora de inicio:} 12:30 \quad \textbf{Hora de fin:} 13:20 \quad
@@ -96,11 +92,11 @@ Las notas de campo se tomaron por integrante; los niveles y la nota sugerida son
 
 \textbf{Mejora:} añadir a esa práctica un caso de fallo, por ejemplo apagar el servicio y mostrar qué recibe el cliente, y repartirla para que Mendoza y Rivas también ejecuten una parte.
 
-\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-1-notas.pdf}. Notas escritas el 03/12/2026, de memoria: el día de la exposición no tomé apuntes, así que las horas son aproximadas.\hojamanuscrita{1}
+\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-1.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-1-notas.pdf}. Notas escritas el 03/12/2026, de memoria; las horas son aproximadas.
 
 \newpage
 % ======================================================================
-\section{Equipo: Grupo 2 --- [T1, T2 y T3] RPC, gRPC y RMI (caso Netflix)}
+\section{Equipo LPQZ --- [T2] RPC, gRPC y RMI (caso Netflix)}
 
 \textbf{Fecha:} 26/11/2026 \quad
 \textbf{Hora de inicio:} 13:25 \quad \textbf{Hora de fin:} 13:58 \quad
@@ -140,11 +136,11 @@ Las notas de campo se tomaron por integrante; los niveles y la nota sugerida son
 
 \textbf{Mejora:} comparar las tres en una sola tabla con datos medidos, como la latencia y el tamaño del mensaje, y mostrar qué recibe el cliente cuando el servidor se cae.
 
-\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-2-notas.pdf}. Notas escritas el 03/12/2026, de memoria: el día de la exposición no tomé apuntes, así que las horas son aproximadas.\hojamanuscrita{2}
+\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-2.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-2-notas.pdf}. Notas escritas el 03/12/2026, de memoria; las horas son aproximadas.
 
 \newpage
 % ======================================================================
-\section{Equipo: Grupo 4 --- [sin ficha en la guía] Computación en la nube (caso Spotify)}
+\section{Equipo ACMM --- [T4] Computación en la nube (caso Spotify)}
 
 \textbf{Fecha:} 03/12/2026 \quad
 \textbf{Hora de inicio:} 12:36 \quad \textbf{Hora de fin:} 13:10 \quad
@@ -166,7 +162,7 @@ Las notas de campo se tomaron por integrante; los niveles y la nota sugerida son
   \hline
   \encabezadoniveles
   \hline
-  D1 & Cumplimiento de la guía (10) & 4 & Cubrieron los cuatro elementos: conceptos, demostración en tiempo real, comparación y recomendación para Spotify. También presentaron un caso de fallo, la caída del 16 de abril. \\ \hline
+  D1 & Cumplimiento de la guía (10) & 4 & Cubrieron los cuatro elementos: conceptos, demostración en tiempo real, comparación y recomendación para Spotify. También presentaron un caso de fallo, la caída del 16 de abril. La guía no trae una ficha para este tema. \\ \hline
   D2 & Fundamentación conceptual (20) & 3 & Explicaron IaaS, PaaS y SaaS, el teorema CAP y PACELC. Una imprecisión: en la parte de Muñoz (13:06) la diapositiva no concordaba con lo que decía. \\ \hline
   D3 & Desarrollo técnico y demostración (15) & 3 & Apunte hizo una demostración en tiempo real y Cedeño explicó un diagrama del flujo de comunicación. Muñoz mostró las causas de la caída y la recuperación. Compararon con criterios medibles, pero no anoté que fueran tres o más con datos. \\ \hline
   D4 & Análisis crítico y recomendación (20) & 3 & Dieron recomendaciones para un caso real, Spotify, y Mendoza presentó una postura crítica. No anoté dos razones separadas ni cuándo no conviene usar la nube. \\ \hline
@@ -184,11 +180,11 @@ Las notas de campo se tomaron por integrante; los niveles y la nota sugerida son
 
 \textbf{Mejora:} corregir la diapositiva de las causas de la caída para que coincida con lo que se explica, y darle más tiempo a Cedeño, que tuvo 5 min y expuso muy rápido, quitándoselo a la introducción de 22 min.
 
-\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-4-notas.pdf}. Notas escritas en la computadora mientras el grupo exponía, y completadas esa misma tarde.\hojamanuscrita{4}
+\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-4.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-4-notas.pdf}. Notas escritas en la computadora mientras el grupo exponía, y completadas esa misma tarde.
 
 \newpage
 % ======================================================================
-\section{Equipo: Grupo 5 --- [T7] Computación paralela}
+\section{Equipo SLZ --- [T5] Computación paralela}
 
 \textbf{Fecha:} 03/12/2026 \quad
 \textbf{Hora de inicio:} 13:12 \quad \textbf{Hora de fin:} 14:25 \quad
@@ -227,7 +223,7 @@ Las notas de campo se tomaron por integrante; los niveles y la nota sugerida son
 
 \textbf{Mejora:} ejecutar el caso de fallo en vivo, además del video, y ejecutar el mismo problema con 1, 2 y 4 hilos para presentar la aceleración medida.
 
-\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-5-notas.pdf}. Notas escritas en la computadora mientras el grupo exponía, y completadas esa misma tarde.\hojamanuscrita{5}
+\textbf{Hoja de campo:} \texttt{hojas\_campo/grupo-5.jpg}, copiada a mano el 03/12/2026 de \texttt{grupo-5-notas.pdf}. Notas escritas en la computadora mientras el grupo exponía, y completadas esa misma tarde.
 
 \newpage
 % ======================================================================
